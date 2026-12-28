@@ -536,10 +536,12 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
         {isScratchDraft ? null : workspaceControls}
       </View>
     );
+  const heroTop = insets.top + 18;
   const headingText = { fontSize: 24, fontWeight: "medium", color: theme.foreground } as const;
   return (
     <KeyboardInset
       contentRise={HERO_RISE}
+      contentRiseTop={heroTop}
       layout={{ flex: 1 }}
       style={{ background: theme.screen }}
     >
@@ -563,7 +565,7 @@ function NewChatContent(props: { readonly draft: NewChatDraft }) {
           alignItems: "center",
           paddingLeft: insets.left + 24,
           paddingRight: insets.right + 24,
-          paddingTop: insets.top + 18,
+          paddingTop: heroTop,
           // The native inset raises this as the composer and keyboard cover the screen.
           paddingBottom: 24,
         }}
